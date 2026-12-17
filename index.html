@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | MARUF-LLCS FOR YOUR DIGITAL PARTNER</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <div class="admin-layout">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="admin-sidebar">
+      <div class="sidebar-brand">
+        <i class="bi bi-gear-wide-connected"></i>
+        <span>MARUF-LLCS Admin</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="sidebar-link active" data-page="dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <a href="#" class="sidebar-link" data-page="products"><i class="bi bi-box-seam"></i> Products</a>
+        <a href="#" class="sidebar-link" data-page="team"><i class="bi bi-people"></i> Team</a>
+        <a href="#" class="sidebar-link" data-page="clients"><i class="bi bi-building"></i> Clients</a>
+        <a href="#" class="sidebar-link" data-page="projects"><i class="bi bi-kanban"></i> Projects</a>
+        <a href="#" class="sidebar-link" data-page="rfq"><i class="bi bi-envelope-paper"></i> RFQ Requests</a>
+        <a href="#" class="sidebar-link" data-page="settings"><i class="bi bi-sliders"></i> Site Settings</a>
+        <hr class="sidebar-divider">
+        <a href="index.html" class="sidebar-link" target="_blank"><i class="bi bi-box-arrow-up-right"></i> View Website</a>
+      </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <button type="button" class="btn btn-light btn-sm" id="menuBtn" aria-label="Menu"><i class="bi bi-list fs-5"></i></button>
+        <span class="topbar-note">Contract me for making your website ( maruf.llcs@gmail.com) </span>
+        <span class="topbar-note">THIS IS DEMO</span>
+
+        <div class="topbar-user">
+          <span>Admin</span>
+          <img src="https://picsum.photos/seed/adminuser/40/40" alt="Admin" width="32" height="32">
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <!-- DASHBOARD -->
+        <div id="page-dashboard" class="admin-page active">
+          <h1 class="page-title">Dashboard</h1>
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3"><div class="stat-box"><div class="stat-label">Products</div><div class="stat-value text-primary" id="statProducts">0</div></div></div>
+            <div class="col-6 col-lg-3"><div class="stat-box"><div class="stat-label">Team</div><div class="stat-value text-success" id="statTeam">0</div></div></div>
+            <div class="col-6 col-lg-3"><div class="stat-box"><div class="stat-label">Clients</div><div class="stat-value text-info" id="statClients">0</div></div></div>
+            <div class="col-6 col-lg-3"><div class="stat-box"><div class="stat-label">RFQ</div><div class="stat-value text-warning" id="statRfq">0</div></div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">Recent RFQ (demo)</div>
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead><tr><th>Date</th><th>Company</th><th>Contact</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>2025-12-15</td><td>Placeholder Co. 1</td><td>ahmed@example.com</td><td><span class="badge text-bg-warning">New</span></td></tr>
+                  <tr><td>2025-12-14</td><td>Placeholder Co. 2</td><td>sara@example.com</td><td><span class="badge text-bg-info">In progress</span></td></tr>
+                  <tr><td>2025-12-12</td><td>Placeholder Co. 3</td><td>khalid@example.com</td><td><span class="badge text-bg-success">Quoted</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCTS -->
+        <div id="page-products" class="admin-page">
+          <div class="page-header">
+            <h1 class="page-title">Products</h1>
+            <button type="button" class="btn btn-primary btn-sm" id="btnAddProduct"><i class="bi bi-plus-lg"></i> Add Product</button>
+          </div>
+          <div class="panel">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>Image</th><th>Name</th><th>Category</th><th style="width:120px">Actions</th></tr></thead>
+                <tbody id="productsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TEAM -->
+        <div id="page-team" class="admin-page">
+          <div class="page-header">
+            <h1 class="page-title">Team Members</h1>
+            <button type="button" class="btn btn-primary btn-sm" id="btnAddTeam"><i class="bi bi-plus-lg"></i> Add Member</button>
+          </div>
+          <div class="panel">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>Photo</th><th>Name</th><th>Title</th><th style="width:120px">Actions</th></tr></thead>
+                <tbody id="teamBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- CLIENTS -->
+        <div id="page-clients" class="admin-page">
+          <div class="page-header">
+            <h1 class="page-title">Clients</h1>
+            <button type="button" class="btn btn-primary btn-sm" id="btnAddClient"><i class="bi bi-plus-lg"></i> Add Client</button>
+          </div>
+          <div class="panel">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>Logo</th><th>Name</th><th>Description</th><th style="width:120px">Actions</th></tr></thead>
+                <tbody id="clientsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECTS -->
+        <div id="page-projects" class="admin-page">
+          <div class="page-header">
+            <h1 class="page-title">Projects</h1>
+            <button type="button" class="btn btn-primary btn-sm" id="btnAddProject"><i class="bi bi-plus-lg"></i> Add Project</button>
+          </div>
+          <div class="panel">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>Title</th><th>Description</th><th style="width:120px">Actions</th></tr></thead>
+                <tbody id="projectsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- RFQ -->
+        <div id="page-rfq" class="admin-page">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title mb-1">RFQ Requests</h1>
+              <p class="text-muted small mb-0">Review incoming quotation requests, open full details, and track status.</p>
+            </div>
+          </div>
+          <div class="row g-3 mb-3" id="rfqStatusCards">
+            <div class="col-4 col-md-2">
+              <div class="stat-box text-center py-2">
+                <div class="stat-label">All</div>
+                <div class="stat-value fs-5" id="rfqCountAll">0</div>
+              </div>
+            </div>
+            <div class="col-4 col-md-2">
+              <div class="stat-box text-center py-2">
+                <div class="stat-label">New</div>
+                <div class="stat-value fs-5 text-warning" id="rfqCountNew">0</div>
+              </div>
+            </div>
+            <div class="col-4 col-md-2">
+              <div class="stat-box text-center py-2">
+                <div class="stat-label">In progress</div>
+                <div class="stat-value fs-5 text-info" id="rfqCountProgress">0</div>
+              </div>
+            </div>
+            <div class="col-4 col-md-2">
+              <div class="stat-box text-center py-2">
+                <div class="stat-label">Quoted</div>
+                <div class="stat-value fs-5 text-success" id="rfqCountQuoted">0</div>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <span>Request list</span>
+              <select id="rfqStatusFilter" class="form-select form-select-sm" style="width:auto;min-width:140px">
+                <option value="all">All statuses</option>
+                <option value="New">New</option>
+                <option value="In progress">In progress</option>
+                <option value="Quoted">Quoted</option>
+              </select>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Ref</th>
+                    <th>Date</th>
+                    <th>Company</th>
+                    <th>Contact</th>
+                    <th>Summary</th>
+                    <th>Status</th>
+                    <th style="width:100px">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="rfqBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div id="page-settings" class="admin-page">
+          <h1 class="page-title">Site Settings</h1>
+
+          <div class="panel mb-4">
+            <div class="panel-header">Company information</div>
+            <div class="panel-body">
+              <form id="settingsForm" class="row g-3">
+                <div class="col-12"><h6 class="text-muted text-uppercase small mb-0">Identity</h6></div>
+                <div class="col-md-6">
+                  <label class="form-label">Company Name (EN)</label>
+                  <input type="text" class="form-control" id="setCompanyEn" value="MARUF-LLCS FOR YOUR DIGITAL PARTNER">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Company Name (AR)</label>
+                  <input type="text" class="form-control" id="setCompanyAr" value="النور للإمدادات الصناعية" dir="rtl">
+                </div>
+
+                <div class="col-12 mt-2"><h6 class="text-muted text-uppercase small mb-0">Contact</h6></div>
+                <div class="col-md-6">
+                  <label class="form-label">Phone</label>
+                  <input type="text" class="form-control" id="setPhone" value="+966 55 218 1368">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">WhatsApp</label>
+                  <input type="text" class="form-control" id="setWhatsapp" value="+966 55 218 1368">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="form-control" id="setEmail" value="maruf.llcs@gmail.com">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Address</label>
+                  <input type="text" class="form-control" id="setAddress" value="Placeholder Address, Industrial Area, Riyadh, Kingdom of Saudi Arabia">
+                </div>
+
+                <div class="col-12 mt-2"><h6 class="text-muted text-uppercase small mb-0">Working hours</h6></div>
+                <div class="col-md-4">
+                  <label class="form-label">Working days</label>
+                  <input type="text" class="form-control" id="setWorkDays" value="Sunday – Thursday">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Open time</label>
+                  <input type="time" class="form-control" id="setOpenTime" value="08:00">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Close time</label>
+                  <input type="time" class="form-control" id="setCloseTime" value="17:00">
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Working hours note (shown on website)</label>
+                  <input type="text" class="form-control" id="setWorkNote" value="Working hours: Sunday – Thursday, 8:00 AM – 5:00 PM (KSA time)">
+                </div>
+
+                <div class="col-12 mt-2"><h6 class="text-muted text-uppercase small mb-0">Map location</h6></div>
+                <div class="col-12">
+                  <label class="form-label">Google Maps embed URL</label>
+                  <input type="url" class="form-control" id="setMapUrl" value="https://maps.google.com/maps?q=Riyadh%20Saudi%20Arabia&t=&z=12&ie=UTF8&iwloc=&output=embed" placeholder="Paste Google Maps embed link">
+                  <div class="form-text">Open Google Maps → Share → Embed a map → copy the <code>src</code> URL from the iframe.</div>
+                </div>
+
+                <div class="col-12 mt-2"><h6 class="text-muted text-uppercase small mb-0">Legal / certificates (placeholders)</h6></div>
+                <div class="col-md-6">
+                  <label class="form-label">Commercial Registration (CR)</label>
+                  <input type="text" class="form-control" id="setCR" value="CR-XXXX-XXXXXX">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">VAT number</label>
+                  <input type="text" class="form-control" id="setVAT" value="3XXXXXXXXXXXXXX">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">ISO certificate</label>
+                  <input type="text" class="form-control" id="setISO" value="ISO 9001:2015 (Placeholder)">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Vendor approvals note</label>
+                  <input type="text" class="form-control" id="setVendor" value="Multiple major operators (Placeholder)">
+                </div>
+
+                <div class="col-12 mt-2"><h6 class="text-muted text-uppercase small mb-0">Social links</h6></div>
+                <div class="col-md-4">
+                  <label class="form-label">LinkedIn URL</label>
+                  <input type="url" class="form-control" id="setLinkedin" placeholder="https://linkedin.com/company/...">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">X (Twitter) URL</label>
+                  <input type="url" class="form-control" id="setTwitter" placeholder="https://x.com/...">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Company Profile PDF URL</label>
+                  <input type="url" class="form-control" id="setProfilePdf" placeholder="https://.../profile.pdf">
+                </div>
+
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary">Save Settings (Demo)</button>
+                  <span class="text-muted small ms-2" id="settingsSaveMsg"></span>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel mb-4">
+            <div class="panel-header">Register new admin</div>
+            <div class="panel-body">
+              <p class="text-muted small mb-3">Create an additional admin account for the control panel. Demo only – not saved to a server.</p>
+              <form id="adminRegisterForm" class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Full name *</label>
+                  <input type="text" class="form-control" id="adminRegName" required placeholder="e.g. Ahmed Al-Farsi">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Email *</label>
+                  <input type="email" class="form-control" id="adminRegEmail" required placeholder="admin@company.sa">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Username *</label>
+                  <input type="text" class="form-control" id="adminRegUsername" required placeholder="admin2" autocomplete="off">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Role</label>
+                  <select class="form-select" id="adminRegRole">
+                    <option value="Admin">Admin</option>
+                    <option value="Editor">Editor</option>
+                    <option value="Viewer">Viewer</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Password *</label>
+                  <input type="password" class="form-control" id="adminRegPassword" required minlength="6" placeholder="Min. 6 characters" autocomplete="new-password">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Confirm password *</label>
+                  <input type="password" class="form-control" id="adminRegPassword2" required minlength="6" placeholder="Repeat password" autocomplete="new-password">
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary"><i class="bi bi-person-plus me-1"></i> Register admin (Demo)</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header d-flex justify-content-between align-items-center">
+              <span>Registered admins (demo)</span>
+              <span class="small text-muted">3 demo accounts</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Username</th>
+                    <th>Role</th>
+                    <th>Created</th>
+                    <th style="width:110px">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminsBody">
+                  <tr>
+                    <td>Main Admin</td>
+                    <td>admin@placeholder-company.sa</td>
+                    <td><code>admin</code></td>
+                    <td><span class="badge text-bg-secondary">Admin</span></td>
+                    <td class="small text-muted">2025-01-01</td>
+                    <td><button type="button" class="btn btn-sm btn-outline-secondary" disabled title="Main admin cannot be deleted">Delete</button></td>
+                  </tr>
+                  <tr>
+                    <td>Sara Editor</td>
+                    <td>sara.editor@placeholder-company.sa</td>
+                    <td><code>sara.editor</code></td>
+                    <td><span class="badge text-bg-secondary">Editor</span></td>
+                    <td class="small text-muted">2025-06-15</td>
+                    <td><button type="button" class="btn btn-sm btn-outline-danger" data-del-admin="2"><i class="bi bi-trash"></i> Delete</button></td>
+                  </tr>
+                  <tr>
+                    <td>Demo Viewer</td>
+                    <td>viewer@placeholder-company.sa</td>
+                    <td><code>demo.viewer</code></td>
+                    <td><span class="badge text-bg-secondary">Viewer</span></td>
+                    <td class="small text-muted">2025-11-01</td>
+                    <td><button type="button" class="btn btn-sm btn-outline-danger" data-del-admin="3"><i class="bi bi-trash"></i> Delete</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal fade" id="productModal" tabindex="-1">
+    <div class="modal-dialog">
+      <form class="modal-content" id="productForm">
+        <div class="modal-header"><h5 class="modal-title" id="productModalTitle">Add Product</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <input type="hidden" id="productId">
+          <div class="mb-3"><label class="form-label">Name (English)</label><input type="text" class="form-control" id="productNameEn" required></div>
+          <div class="mb-3"><label class="form-label">Category</label>
+            <select class="form-select" id="productCategory">
+              <option value="electrical">Electrical</option>
+              <option value="mechanical">Mechanical</option>
+              <option value="safety">Safety / PPE</option>
+              <option value="tools">Tools</option>
+              <option value="building">Building Materials</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Product Image</label>
+            <input type="file" class="form-control" id="productImageFile" accept="image/*">
+            <div class="form-text">Recommended: <strong>800 × 600 px</strong> (JPG or PNG). Max file size 2 MB. Landscape works best.</div>
+            <input type="hidden" id="productImage">
+            <div class="mt-2"><img id="productImagePreview" src="" alt="" style="max-height:80px;display:none;border-radius:6px;"></div>
+            <div class="small text-muted mt-1" id="productImageInfo"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save (Demo)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TEAM MODAL -->
+  <div class="modal fade" id="teamModal" tabindex="-1">
+    <div class="modal-dialog">
+      <form class="modal-content" id="teamForm">
+        <div class="modal-header"><h5 class="modal-title" id="teamModalTitle">Add Team Member</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <input type="hidden" id="teamId">
+          <div class="mb-3"><label class="form-label">Name</label><input type="text" class="form-control" id="teamName" required></div>
+          <div class="mb-3"><label class="form-label">Job Title</label><input type="text" class="form-control" id="teamTitle" required></div>
+          <div class="mb-3">
+            <label class="form-label">Photo</label>
+            <input type="file" class="form-control" id="teamPhotoFile" accept="image/*">
+            <div class="form-text">Recommended: <strong>400 × 400 px</strong> (square). JPG or PNG. Max 1 MB. Face centered.</div>
+            <input type="hidden" id="teamPhoto">
+            <div class="mt-2"><img id="teamPhotoPreview" src="" alt="" style="max-height:80px;display:none;border-radius:50%;"></div>
+            <div class="small text-muted mt-1" id="teamPhotoInfo"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save (Demo)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CLIENT MODAL -->
+  <div class="modal fade" id="clientModal" tabindex="-1">
+    <div class="modal-dialog">
+      <form class="modal-content" id="clientForm">
+        <div class="modal-header"><h5 class="modal-title" id="clientModalTitle">Add Client</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <input type="hidden" id="clientId">
+          <div class="mb-3"><label class="form-label">Client Name</label><input type="text" class="form-control" id="clientName" required></div>
+          <div class="mb-3"><label class="form-label">Description</label><input type="text" class="form-control" id="clientDesc"></div>
+          <div class="mb-3">
+            <label class="form-label">Logo / Image</label>
+            <input type="file" class="form-control" id="clientLogoFile" accept="image/*">
+            <div class="form-text">Recommended: <strong>300 × 200 px</strong> (JPG, PNG). Transparent PNG preferred for logos. Max 1 MB.</div>
+            <input type="hidden" id="clientLogo">
+            <div class="mt-2"><img id="clientLogoPreview" src="" alt="" style="max-height:80px;display:none;border-radius:6px;"></div>
+            <div class="small text-muted mt-1" id="clientLogoInfo"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save (Demo)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PROJECT MODAL -->
+  <div class="modal fade" id="projectModal" tabindex="-1">
+    <div class="modal-dialog">
+      <form class="modal-content" id="projectForm">
+        <div class="modal-header"><h5 class="modal-title" id="projectModalTitle">Add Project</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <input type="hidden" id="projectId">
+          <div class="mb-3"><label class="form-label">Title</label><input type="text" class="form-control" id="projectTitle" required></div>
+          <div class="mb-3"><label class="form-label">Description</label><textarea class="form-control" id="projectDesc" rows="3"></textarea></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save (Demo)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  
+  <!-- RFQ VIEW MODAL -->
+  <div class="modal fade" id="rfqViewModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <div>
+            <h5 class="modal-title mb-0">Request for Quotation</h5>
+            <small class="opacity-75" id="rfqViewRef">—</small>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-3 border-bottom">
+            <div>
+              <span class="text-muted small">Received</span>
+              <div class="fw-semibold" id="rfqViewDate">—</div>
+            </div>
+            <div id="rfqViewStatus"></div>
+          </div>
+          <h6 class="text-uppercase text-muted small mb-2">Contact</h6>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <div class="border rounded p-2 h-100">
+                <div class="small text-muted">Name</div>
+                <div class="fw-semibold" id="rfqViewName">—</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="border rounded p-2 h-100">
+                <div class="small text-muted">Company</div>
+                <div class="fw-semibold" id="rfqViewCompany">—</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="border rounded p-2 h-100">
+                <div class="small text-muted">Email</div>
+                <div><a href="#" id="rfqViewEmail" class="text-decoration-none">—</a></div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="border rounded p-2 h-100">
+                <div class="small text-muted">Phone / WhatsApp</div>
+                <div class="fw-semibold" id="rfqViewPhone">—</div>
+              </div>
+            </div>
+          </div>
+          <h6 class="text-uppercase text-muted small mb-2">Request details</h6>
+          <div class="border rounded p-3 mb-3 bg-light">
+            <div class="small text-muted mb-1">Description / Item list</div>
+            <div id="rfqViewDesc" style="white-space:pre-wrap;">—</div>
+          </div>
+          <div class="border rounded p-3">
+            <div class="small text-muted mb-1">Attached BOQ / file</div>
+            <div id="rfqViewFile" class="d-flex align-items-center gap-2">—</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary btn-sm" id="rfqMarkProgress">Mark In progress</button>
+          <button type="button" class="btn btn-success btn-sm" id="rfqMarkQuoted">Mark Quoted</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toast" class="toast text-bg-success border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMsg">Saved (demo only).</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
